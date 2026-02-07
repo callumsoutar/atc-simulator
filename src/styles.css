@@ -1,0 +1,765 @@
+:root {
+  color-scheme: dark;
+  --bg: #050607;
+  --topbar-height: 124px;
+  --panel: #0b0d12;
+  --panel-border: #1a1f29;
+  --text: #dfe6f5;
+  --muted: #a6b1c7;
+  --accent: #6bff7a;
+  --accent-2: #a5ffb1;
+  --danger: #ff9d9d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DIN Alternate", "Avenir Next", "Futura", "Trebuchet MS", sans-serif;
+}
+
+html,
+body {
+  overflow: hidden;
+}
+
+.app {
+  height: calc(100vh - var(--topbar-height));
+  margin-top: var(--topbar-height);
+  position: relative;
+}
+
+.radar-shell {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--panel-border);
+  min-height: 0;
+  height: 100%;
+}
+
+.options-btn {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 4;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(107, 255, 122, 0.35);
+  background: rgba(6, 10, 16, 0.8);
+  color: #6bff7a;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.options-btn:hover {
+  border-color: rgba(107, 255, 122, 0.7);
+}
+
+.radar-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(16, 18, 22, 0.9) 0%, rgba(9, 11, 14, 0.98) 60%, rgba(4, 5, 7, 1) 100%),
+    linear-gradient(180deg, #0c0e13 0%, #050607 100%);
+}
+
+.radar-overlay {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(6, 8, 12, 0.7);
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(4px);
+}
+
+.aws-panel {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(220, 230, 245, 0.2);
+  background: rgba(6, 8, 12, 0.7);
+  color: rgba(220, 230, 245, 0.85);
+  font-size: 11px;
+  display: grid;
+  gap: 6px;
+  z-index: 3;
+  backdrop-filter: blur(6px);
+}
+
+.aws-title {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(220, 230, 245, 0.9);
+}
+
+.aws-meta {
+  font-size: 10px;
+  color: rgba(166, 177, 199, 0.8);
+}
+
+.aws-metar {
+  font-family: "OCR A Std", "OCR A Extended", "IBM Plex Mono", "Cousine", "Source Code Pro",
+    "Menlo", "Monaco", "Consolas", monospace;
+  font-size: 10px;
+  line-height: 1.3;
+  color: rgba(220, 230, 245, 0.9);
+}
+
+.ac-context-menu {
+  position: fixed;
+  z-index: 72;
+  min-width: 138px;
+  border: 1px solid rgba(116, 188, 166, 0.75);
+  background: rgba(5, 20, 21, 0.97);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  padding: 4px;
+  display: grid;
+  gap: 4px;
+}
+
+.ac-context-item {
+  height: 24px;
+  border: 1px solid rgba(108, 172, 152, 0.58);
+  background: rgba(6, 24, 25, 0.84);
+  color: #94f58b;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ac-context-item:hover {
+  border-color: rgba(158, 234, 171, 0.95);
+  background: rgba(15, 50, 41, 0.9);
+  color: #c2ffac;
+}
+
+.instruction-modal {
+  position: fixed;
+  z-index: 78;
+  width: min(420px, 90vw);
+  border: 1px solid rgba(118, 191, 169, 0.75);
+  background: rgba(5, 21, 22, 0.98);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.instruction-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: move;
+  touch-action: none;
+}
+
+.instruction-title {
+  color: #b5ff9d;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.instruction-close {
+  min-width: 26px;
+  height: 22px;
+  padding: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.instruction-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.instruction-grid label {
+  display: grid;
+  gap: 3px;
+  color: #94f58b;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.instruction-stepper {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  gap: 4px;
+}
+
+.step-btn {
+  height: 30px;
+  border: 1px solid rgba(108, 172, 152, 0.58);
+  background: rgba(6, 24, 25, 0.84);
+  color: #94f58b;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.step-btn:hover {
+  border-color: rgba(158, 234, 171, 0.95);
+  background: rgba(15, 50, 41, 0.9);
+}
+
+.instruction-grid input,
+.instruction-grid select {
+  height: 30px;
+  border: 1px solid rgba(108, 172, 152, 0.58);
+  background: rgba(3, 14, 15, 0.92);
+  color: #9cff8c;
+  font-size: 12px;
+  padding: 0 8px;
+  outline: none;
+}
+
+.instruction-value {
+  font-size: 18px !important;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.instruction-grid input:focus,
+.instruction-grid select:focus {
+  border-color: rgba(158, 234, 171, 0.9);
+}
+
+.instruction-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 8, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+  padding: 24px;
+}
+
+.modal-card {
+  width: min(620px, 92vw);
+  background: linear-gradient(160deg, rgba(8, 12, 18, 0.96), rgba(6, 10, 16, 0.92));
+  border: 1px solid rgba(107, 255, 122, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  display: grid;
+  gap: 16px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-title {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.modal-subtitle {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(166, 177, 199, 0.8);
+}
+
+.modal-close {
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-note {
+  font-size: 12px;
+  color: rgba(166, 177, 199, 0.85);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed rgba(107, 255, 122, 0.3);
+  background: rgba(8, 14, 18, 0.6);
+}
+
+.data-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.data-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+.data-block {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #dfe6f5;
+  font-family: "OCR A Std", "OCR A Extended", "IBM Plex Mono", "Cousine", "Source Code Pro",
+    "Menlo", "Monaco", "Consolas", monospace;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 2px;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+  cursor: move;
+}
+
+.data-row {
+  display: flex;
+  gap: 6px;
+}
+
+.data-block.airspace {
+  color: #6bff7a;
+}
+
+.data-block.selected {
+  background: rgba(0, 0, 0, 0.7);
+  border-color: rgba(107, 255, 122, 0.85);
+  box-shadow: 0 0 8px rgba(107, 255, 122, 0.15);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: linear-gradient(160deg, #0b1220 0%, #0a101a 50%, #060b12 100%);
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.panel h2 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel h2.primary-title {
+  font-size: 16px;
+  color: rgba(223, 230, 245, 0.95);
+}
+
+.panel .section {
+  margin-bottom: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 10px;
+  background: rgba(6, 10, 16, 0.6);
+}
+
+.primary-panel {
+  border-color: rgba(107, 255, 122, 0.35);
+  background:
+    radial-gradient(120% 140% at 10% 10%, rgba(107, 255, 122, 0.12), transparent 60%),
+    rgba(6, 10, 16, 0.75);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(107, 255, 122, 0.2);
+  padding: 14px;
+}
+
+.secondary-panel {
+  background: rgba(6, 10, 16, 0.55);
+}
+
+.primary-panel .control-row {
+  font-size: 13px;
+  color: rgba(223, 230, 245, 0.85);
+}
+
+.primary-panel .control-row input {
+  font-size: 14px;
+  padding: 8px 10px;
+}
+
+.config-panel {
+  background:
+    radial-gradient(120% 140% at 20% 10%, rgba(107, 255, 122, 0.08), transparent 60%),
+    linear-gradient(150deg, rgba(6, 10, 16, 0.9), rgba(6, 12, 20, 0.7));
+  border: 1px solid rgba(107, 255, 122, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(20, 40, 26, 0.5);
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.config-row {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.config-row:last-child {
+  margin-bottom: 0;
+}
+
+.config-header {
+  display: grid;
+  gap: 4px;
+}
+
+.config-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.config-sub {
+  font-size: 11px;
+  color: rgba(166, 177, 199, 0.8);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: rgba(5, 8, 12, 0.9);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.segmented-two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.segmented button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.segmented button.active {
+  color: var(--accent);
+  border-color: rgba(107, 255, 122, 0.6);
+  background: radial-gradient(
+    130% 120% at 20% 20%,
+    rgba(107, 255, 122, 0.22),
+    rgba(12, 24, 16, 0.8)
+  );
+  box-shadow: 0 0 0 1px rgba(107, 255, 122, 0.2);
+}
+
+.config-inline {
+  display: grid;
+  gap: 6px;
+}
+
+.config-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: #04070c;
+  color: var(--text);
+  font-size: 12px;
+  font-family: "OCR A Std", "OCR A Extended", "IBM Plex Mono", "Cousine", "Source Code Pro",
+    "Menlo", "Monaco", "Consolas", monospace;
+}
+
+.config-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.config-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.control-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: 80px 28px 1fr 28px;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.control-row-direct {
+  grid-template-columns: 80px 28px 1fr 60px;
+}
+
+.control-row .spacer {
+  height: 1px;
+}
+
+.control-row .label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.control-row input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-border);
+  background: #04070c;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+
+.control-row input:focus {
+  border-color: var(--accent);
+}
+
+.step-btn {
+  height: 28px;
+  width: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-border);
+  background: #050810;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.control-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.measure-row {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid rgba(107, 255, 122, 0.2);
+  padding-top: 10px;
+}
+
+.measure-row .meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.control-actions .primary,
+.control-row .primary {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(107, 255, 122, 0.6);
+  background: rgba(20, 40, 26, 0.6);
+  color: #6bff7a;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.primary {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(107, 255, 122, 0.6);
+  background: rgba(20, 40, 26, 0.6);
+  color: #6bff7a;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.control-actions .ghost {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.ghost {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.runway-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.runway-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-border);
+  background: #050810;
+  color: var(--text);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.runway-btn.active {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 1px rgba(98, 160, 255, 0.3);
+}
+
+.toggle-row {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ac-list {
+  display: grid;
+  gap: 6px;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.ac-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(11, 17, 28, 0.7);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.ac-row.selected {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 1px rgba(98, 160, 255, 0.2);
+}
+
+.ac-row .meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.command-line {
+  display: grid;
+  gap: 6px;
+}
+
+.command-line input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-border);
+  background: #04070c;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.command-line input:focus {
+  border-color: var(--accent);
+}
+
+.command-hints {
+  font-size: 12px;
+  color: var(--muted);
+  display: grid;
+  gap: 4px;
+}
+
+.log {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  max-height: 140px;
+  overflow: auto;
+}
+
+.status-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(126, 232, 166, 0.15);
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .radar-shell {
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border);
+  }
+}

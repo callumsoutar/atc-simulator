@@ -1,0 +1,417 @@
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-rows: 40px auto;
+  background: linear-gradient(180deg, #0a2526 0%, #081d1f 100%);
+  border-bottom: 1px solid rgba(118, 191, 169, 0.45);
+  pointer-events: auto;
+}
+
+.topStrip {
+  display: grid;
+  grid-template-columns: auto auto minmax(240px, 1fr);
+  gap: 4px;
+  align-items: stretch;
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(104, 175, 155, 0.42);
+}
+
+.stripCluster {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(116, 188, 166, 0.55);
+  background: rgba(7, 28, 29, 0.72);
+  color: #9cff8c;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 0 8px;
+  height: 30px;
+  white-space: nowrap;
+}
+
+.facilitySegment {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  height: 30px;
+  padding: 0 10px;
+}
+
+.brandSegment {
+  font-weight: 700;
+  padding: 0 10px;
+}
+
+.tinySegment {
+  padding: 0 6px;
+  min-width: 24px;
+}
+
+.metarSegment {
+  flex: 1;
+  justify-content: flex-start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "OCR A Std", "OCR A Extended", "IBM Plex Mono", "Cousine", "Source Code Pro",
+    "Menlo", "Consolas", monospace;
+}
+
+.metarLabel {
+  min-width: 62px;
+  text-transform: uppercase;
+}
+
+.iconButton {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(116, 188, 166, 0.55);
+  background: rgba(7, 28, 29, 0.72);
+  color: #9cff8c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.iconButton:hover {
+  background: rgba(16, 48, 45, 0.84);
+  border-color: rgba(145, 218, 194, 0.85);
+}
+
+.iconButtonActive {
+  background: rgba(20, 62, 47, 0.9);
+  border-color: rgba(158, 234, 171, 0.95);
+  color: #b5ff9d;
+}
+
+.tableArea {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 6px 6px;
+}
+
+.controlsShell {
+  border: 1px solid rgba(116, 188, 166, 0.5);
+  background: rgba(6, 22, 24, 0.82);
+  padding: 4px;
+}
+
+.compactRows {
+  display: grid;
+  gap: 4px;
+}
+
+.inlineControlsRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-height: 24px;
+}
+
+.inlineStatusRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+}
+
+.opsAnchor {
+  position: relative;
+}
+
+.opsPopover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 170px;
+  border: 1px solid rgba(128, 200, 175, 0.8);
+  background: rgba(5, 18, 19, 0.96);
+  padding: 6px;
+  z-index: 8;
+  display: grid;
+  gap: 4px;
+}
+
+.runwayRow {
+  display: flex;
+  gap: 4px;
+}
+
+.checkboxRows {
+  display: grid;
+  gap: 2px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: #89f47d;
+}
+
+.checkboxLabel input {
+  width: 11px;
+  height: 11px;
+  accent-color: #9cff8c;
+}
+
+.compactBtn {
+  height: 24px;
+  border: 1px solid rgba(108, 172, 152, 0.58);
+  background: rgba(6, 24, 25, 0.84);
+  color: #94f58b;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.compactBtnActive {
+  height: 24px;
+  border: 1px solid rgba(146, 225, 173, 0.88);
+  background: rgba(16, 53, 42, 0.9);
+  color: #b9ff9f;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.pillTag {
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgba(118, 188, 165, 0.56);
+  background: rgba(4, 16, 17, 0.86);
+  color: #b5ff9d;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+}
+
+.valueControlInline {
+  display: grid;
+  grid-template-columns: 28px 20px 58px 20px;
+  gap: 4px;
+  align-items: center;
+  font-size: 10px;
+  color: #9cff8c;
+}
+
+.stepBtnTiny {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(108, 172, 152, 0.58);
+  background: rgba(6, 24, 25, 0.84);
+  color: #94f58b;
+  font-size: 11px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.compactInput {
+  height: 20px;
+  border: 1px solid rgba(108, 172, 152, 0.58);
+  background: rgba(4, 17, 18, 0.9);
+  color: #9cff8c;
+  font-size: 10px;
+  padding: 0 4px;
+  outline: none;
+  min-width: 0;
+}
+
+.compactInput:focus {
+  border-color: rgba(158, 234, 171, 0.9);
+}
+
+.sectionTitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #b5ff9d;
+  text-transform: uppercase;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.directInline {
+  display: grid;
+  grid-template-columns: 28px 64px 38px;
+  gap: 4px;
+  align-items: center;
+  font-size: 10px;
+  color: #9cff8c;
+}
+
+.voiceRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.commandInline {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 34px;
+  gap: 4px;
+  min-width: 220px;
+  flex: 1;
+}
+
+.metaText {
+  color: #89f47d;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.errorText {
+  color: #ffb0b0;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.commandRow {
+  display: grid;
+  grid-template-columns: 1fr 34px;
+  gap: 4px;
+}
+
+.commandInputCompact {
+  height: 22px;
+  border: 1px solid rgba(108, 172, 152, 0.58);
+  background: rgba(4, 17, 18, 0.9);
+  color: #9cff8c;
+  font-size: 10px;
+  padding: 0 4px;
+  outline: none;
+  min-width: 0;
+}
+
+.commandInputCompact:focus {
+  border-color: rgba(158, 234, 171, 0.9);
+}
+
+.lastLog {
+  border: 1px solid rgba(90, 146, 132, 0.38);
+  background: rgba(4, 15, 16, 0.6);
+  height: 22px;
+  min-width: 160px;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  color: #87ea7c;
+  padding: 4px 6px;
+}
+
+.tableShell {
+  width: max-content;
+  min-width: 0;
+  border: 1px solid rgba(116, 188, 166, 0.5);
+  background: rgba(6, 22, 24, 0.82);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.tableHeaderRow {
+  display: grid;
+  grid-template-columns: 88px 132px 54px 54px 64px 64px 62px 64px 64px 62px;
+  border-bottom: 1px solid rgba(112, 180, 161, 0.56);
+  background: rgba(7, 30, 31, 0.86);
+}
+
+.tableHeaderCell {
+  padding: 3px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #a9ff9a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tableScroll {
+  min-height: 0;
+  max-height: 88px;
+  overflow-y: auto;
+}
+
+.tableBodyRow {
+  display: grid;
+  grid-template-columns: 88px 132px 54px 54px 64px 64px 62px 64px 64px 62px;
+  border-bottom: 1px solid rgba(95, 150, 138, 0.28);
+  color: #89f47d;
+  font-size: 11px;
+  line-height: 1.15;
+}
+
+.tableBodyRow:last-child {
+  border-bottom: none;
+}
+
+.tableCell {
+  padding: 2px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "OCR A Std", "OCR A Extended", "IBM Plex Mono", "Cousine", "Source Code Pro",
+    "Menlo", "Consolas", monospace;
+}
+
+.tableCellNum {
+  text-align: right;
+}
+
+.tableCellCenter {
+  text-align: center;
+}
+
+.selectedRow {
+  background: rgba(113, 219, 156, 0.16);
+}
+
+@media (max-width: 1100px) {
+  .topStrip {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(30px, auto);
+  }
+
+  .tableArea {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .tableShell {
+    width: min(740px, calc(100vw - 12px));
+  }
+}
